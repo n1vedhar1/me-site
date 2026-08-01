@@ -1,65 +1,91 @@
-import Image from "next/image";
+import Link from "next/link";
+import { getAllPosts } from "@/lib/posts";
+
+const contributions = [
+  {
+    name: "codemancers/rapidfire",
+    description: "Ruby gem for building dynamic surveys in Rails. Added support for per-attempt results and cleaned up legacy Rails version checks.",
+    href: "https://github.com/codemancers/rapidfire",
+  },
+];
 
 export default function Home() {
+  const posts = getAllPosts().slice(0, 3);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <div className="relative mx-auto w-full max-w-2xl px-6 py-20 sm:pl-16">
+      {/* signature: a single connecting line runs behind every section, */}
+      {/* each heading a node on it — the shape of a small pipeline */}
+      <div
+        className="absolute top-24 bottom-20 left-6 hidden w-px bg-line sm:block"
+        aria-hidden
+      >
+        <div className="draw-in h-full w-px bg-accent/40" />
+      </div>
+
+      <header className="fade-up">
+        <h1 className="font-display text-3xl font-semibold tracking-tight">Nived Hari</h1>
+        <p className="mt-3 max-w-md text-ink-soft">
+          Software developer working in Rails and JavaScript, building AI-powered
+          tools with LangChain and LangGraph.
+        </p>
+      </header>
+
+      <section
+        className="fade-up relative mt-16 rounded-lg border border-line bg-surface p-6 shadow-[0_1px_0_rgba(43,38,32,0.04)]"
+        style={{ animationDelay: "0.1s" }}
+      >
+        <span
+          className="absolute top-8 -left-[45px] hidden h-2.5 w-2.5 rounded-full border-2 border-accent bg-bg sm:block"
+          aria-hidden
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+        <h2 className="font-display text-lg font-semibold">Writing</h2>
+        <ul className="mt-4 space-y-4">
+          {posts.map((post) => (
+            <li key={post.slug}>
+              <Link
+                href={`/writing/${post.slug}`}
+                className="font-medium underline decoration-accent underline-offset-4"
+              >
+                {post.title}
+              </Link>
+              <p className="mt-1 text-sm text-ink-soft">{post.summary}</p>
+            </li>
+          ))}
+        </ul>
+        <Link
+          href="/writing"
+          className="mt-5 inline-block font-meta text-sm text-ink-soft underline decoration-accent underline-offset-4 hover:text-ink"
+        >
+          All posts →
+        </Link>
+      </section>
+
+      <section
+        className="fade-up relative mt-8 rounded-lg border border-line bg-surface p-6 shadow-[0_1px_0_rgba(43,38,32,0.04)]"
+        style={{ animationDelay: "0.2s" }}
+      >
+        <span
+          className="absolute top-8 -left-[45px] hidden h-2.5 w-2.5 rounded-full border-2 border-accent bg-bg sm:block"
+          aria-hidden
+        />
+        <h2 className="font-display text-lg font-semibold">Open Source</h2>
+        <ul className="mt-4 space-y-4">
+          {contributions.map((c) => (
+            <li key={c.name}>
+              <a
+                href={c.href}
+                target="_blank"
+                rel="noreferrer"
+                className="font-medium underline decoration-accent underline-offset-4"
+              >
+                {c.name}
+              </a>
+              <p className="mt-1 text-sm text-ink-soft">{c.description}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
     </div>
   );
 }
