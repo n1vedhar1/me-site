@@ -1,5 +1,24 @@
 const roles = [
   {
+    title: "Seclore: Procure-to-Pay Platform",
+    bullets: [
+      "Building a procure-to-pay platform for Seclore covering vendors, budgets, purchase requests, purchase orders and invoices, on an Nx monorepo with a NestJS API, a Next.js web app and Prisma on PostgreSQL.",
+      "Built invoice ingestion from uploads and a shared mailbox: Azure Document Intelligence reads each invoice, which is then matched to a vendor and purchase order and posted against the budget, with an editable review step for misread currencies, dates and regions.",
+      "Designed a configurable approval engine for purchase requests, purchase orders and invoices, routing by value, region and department, with USD thresholds at fiscal-year exchange rates, contract exceptions, unbudgeted spend escalating to the CFO or CEO, and requester-picked approvers.",
+      "Built purchase order creation in the app: numbering, line editing, PDF generation, an entity-level vendor master with offices, and splitting one order across several budgets.",
+      "Building a Microsoft Teams integration with a bot on the Microsoft 365 Agents SDK, so approval requests and status notifications reach approvers and requesters in Teams, where they can approve or reject without opening the app.",
+      "Added Microsoft Entra SSO through Better Auth, role- and department-scoped access, and an audit log with a full activity trail for every request and admin action.",
+      "Set up S3 document storage keyed by fiscal year and month, staging and production environments, and a repeatable end-to-end scenario run against production.",
+    ],
+    tags: {
+      Languages: ["TypeScript"],
+      Frameworks: ["NestJS", "Next.js", "Tailwind CSS"],
+      Library: ["Nx", "Prisma ORM", "Better Auth", "Playwright"],
+      Skills: ["Azure Document Intelligence", "Microsoft Entra ID", "Microsoft Teams Bots", "AWS S3"],
+      Databases: ["PostgreSQL"],
+    },
+  },
+  {
     title: "AI",
     bullets: [
       "Collaborated as part of the Gather AI team to build an LLM-powered sprint planning and grooming agent that analyzes historical sprint data to infer team velocity and automate backlog selection, estimation, and ticket movement based on sprint goals and availability, with customizable planning rules, prompt-injection safeguards, and LangSmith-based evaluation for reliable production behavior.",
