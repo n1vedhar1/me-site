@@ -1,7 +1,18 @@
+import type { Metadata } from "next";
 import { getAllPosts, getPost } from "@/lib/posts";
 
 export function generateStaticParams() {
   return getAllPosts().map((post) => ({ slug: post.slug }));
+}
+
+export async function generateMetadata(props: PageProps<"/writing/[slug]">): Promise<Metadata> {
+  const { slug } = await props.params;
+  const post = getAllPosts().find((candidate) => candidate.slug === slug);
+
+  return {
+    title: post?.title ?? "Writing",
+    description: post?.summary,
+  };
 }
 
 export default async function PostPage(props: PageProps<"/writing/[slug]">) {
